@@ -1,549 +1,255 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BuySphere - Your World of Shopping</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f1f3f6;
-}
-
-/* HEADER */
-header {
-    background: #131921;
-    color: white;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #ff9900;
-}
-
-.search {
-    display: flex;
-    flex: 1;
-    max-width: 550px;
-}
-
-.search input {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    outline: none;
-}
-
-.search button {
-    padding: 12px 20px;
-    background: #febd69;
-    border: none;
-    cursor: pointer;
-}
-
-.cart-btn {
-    background: #ff9900;
-    padding: 12px 18px;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    border-radius: 5px;
-}
-
-/* NAVIGATION */
-nav {
-    background: #232f3e;
-    padding: 14px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 20px;
-}
-
-/* BANNER */
-.banner {
-    background: linear-gradient(120deg, #2874f0, #172b70);
-    color: white;
-    text-align: center;
-    padding: 55px 15px;
-}
-
-.banner h1 {
-    font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.banner p {
-    font-size: 18px;
-}
-
-/* PRODUCTS */
-.container {
-    padding: 30px 5%;
-}
-
-.container h2 {
-    margin-bottom: 25px;
-    color: #222;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 22px;
-}
-
-.product {
-    background: white;
-    padding: 15px;
-    text-align: center;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px #ccc;
-    transition: 0.3s;
-}
-
-.product:hover {
-    transform: translateY(-5px);
-}
-
-.product img {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
-}
-
-.product h3 {
-    margin: 12px 0;
-}
-
-.product p {
-    color: #666;
-}
-
-.price {
-    color: #2874f0;
-    font-size: 21px;
-    font-weight: bold;
-    margin: 15px;
-}
-
-.product button {
-    background: #ff9900;
-    border: none;
-    padding: 12px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-/* SHOPPING CART */
-.cart-section {
-    background: white;
-    margin: 25px 5%;
-    padding: 25px;
-    border-radius: 8px;
-}
-
-.cart-section h2 {
-    margin-bottom: 20px;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 0;
-    border-bottom: 1px solid #ddd;
-    flex-wrap: wrap;
-}
-
-.cart-item img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
-
-.cart-item button {
-    padding: 7px 12px;
-    cursor: pointer;
-}
-
-.total {
-    text-align: right;
-    margin-top: 20px;
-    font-size: 23px;
-    font-weight: bold;
-    color: #2874f0;
-}
-
-/* FOOTER */
-footer {
-    background: #131921;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 30px;
-}
-
-@media(max-width:600px) {
-    header {
-        justify-content: center;
-    }
-
-    nav a {
-        margin: 5px;
-        display: inline-block;
-    }
-
-    .banner h1 {
-        font-size: 27px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse everyday essentials and manage your shopping cart.">
+  <title>BuySphere | Your everyday shop</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="BuySphere home">Buy<span>Sphere</span></a>
+    <form class="search" role="search" onsubmit="return false">
+      <label class="sr-only" for="search-input">Search products</label>
+      <input id="search-input" type="search" placeholder="Search products...">
+      <button type="button" id="search-button">Search</button>
+    </form>
+    <a class="cart-link" href="#cart" aria-label="Go to cart">
+      <span aria-hidden="true">🛒</span> Cart <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </header>
 
-<!-- HEADER -->
-<header>
-
-    <div class="logo">BuySphere</div>
-
-    <div class="search">
-        <input type="text" id="searchInput"
-        placeholder="Search your favourite products..."
-        oninput="searchProducts()">
-
-        <button onclick="searchProducts()">Search</button>
-    </div>
-
-    <button class="cart-btn" onclick="showCart()">
-        🛒 Cart (<span id="cartCount">0</span>)
-    </button>
-
-</header>
-
-<!-- NAVIGATION -->
-<nav>
+  <nav class="site-nav" aria-label="Main navigation">
     <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#cart">My Cart</a>
-</nav>
+    <a href="#products">Shop</a>
+    <a href="#cart">My cart</a>
+  </nav>
 
-<!-- BANNER -->
-<section class="banner" id="home">
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">Good finds, every day</p>
+        <h1>Make room for<br>something you love.</h1>
+        <p>Discover handy everyday essentials, all in one place.</p>
+        <a class="button button-light" href="#products">Explore products</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">B<span>.</span></div>
+    </section>
 
-    <h1>Welcome to BuySphere!</h1>
-
-    <p>Your World of Shopping – Everything You Need in One Place.</p>
-
-</section>
-
-<!-- PRODUCTS -->
-<section class="container" id="products">
-
-    <h2>Explore Our Products</h2>
-
-    <div class="products" id="productList">
-
-        <div class="product" data-name="Headphones">
-
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
-
-            <h3>Wireless Headphones</h3>
-
-            <p>Premium Sound Quality</p>
-
-            <div class="price">₹1,499</div>
-
-            <button onclick="addToCart(0)">Add to Cart</button>
-
+    <section class="shop-section" id="products" aria-labelledby="products-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Thoughtful picks</p>
+          <h2 id="products-heading">Shop our collection</h2>
         </div>
+        <p class="muted">A few favorites to get you started.</p>
+      </div>
+      <div class="product-grid" id="product-list">
+        <article class="product-card" data-name="Wireless Headphones">
+          <div class="product-image image-headphones">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Red and black over-ear headphones" loading="lazy">
+          </div>
+          <p class="product-category">Audio</p>
+          <h3>Wireless Headphones</h3>
+          <p class="product-description">Rich sound for work and play.</p>
+          <div class="product-bottom"><span class="price">₹1,499</span><button class="button add-button" type="button" data-product="headphones">Add to cart</button></div>
+        </article>
+        <article class="product-card" data-name="Smart Watch">
+          <div class="product-image image-watch">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Minimal wristwatch with a light face" loading="lazy">
+          </div>
+          <p class="product-category">Accessories</p>
+          <h3>Smart Watch</h3>
+          <p class="product-description">A clean look for every day.</p>
+          <div class="product-bottom"><span class="price">₹2,499</span><button class="button add-button" type="button" data-product="watch">Add to cart</button></div>
+        </article>
+        <article class="product-card" data-name="Sports Shoes">
+          <div class="product-image image-shoes">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Bright red athletic sneaker" loading="lazy">
+          </div>
+          <p class="product-category">Active</p>
+          <h3>Sports Shoes</h3>
+          <p class="product-description">Lightweight comfort on the move.</p>
+          <div class="product-bottom"><span class="price">₹1,999</span><button class="button add-button" type="button" data-product="shoes">Add to cart</button></div>
+        </article>
+        <article class="product-card" data-name="Digital Camera">
+          <div class="product-image image-camera">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600" alt="Digital camera with lens" loading="lazy">
+          </div>
+          <p class="product-category">Photography</p>
+          <h3>Digital Camera</h3>
+          <p class="product-description">Keep the moments worth keeping.</p>
+          <div class="product-bottom"><span class="price">₹15,999</span><button class="button add-button" type="button" data-product="camera">Add to cart</button></div>
+        </article>
+        <article class="product-card" data-name="Laptop">
+          <div class="product-image image-laptop">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="Laptop open on a desk" loading="lazy">
+          </div>
+          <p class="product-category">Tech</p>
+          <h3>Laptop</h3>
+          <p class="product-description">Your next idea starts here.</p>
+          <div class="product-bottom"><span class="price">₹45,999</span><button class="button add-button" type="button" data-product="laptop">Add to cart</button></div>
+        </article>
+        <article class="product-card" data-name="Smartphone">
+          <div class="product-image image-phone">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Smartphone viewed from the back" loading="lazy">
+          </div>
+          <p class="product-category">Tech</p>
+          <h3>Smartphone</h3>
+          <p class="product-description">Stay close to what matters.</p>
+          <div class="product-bottom"><span class="price">₹18,999</span><button class="button add-button" type="button" data-product="phone">Add to cart</button></div>
+        </article>
+      </div>
+      <p class="no-results" id="no-results" hidden>No products match your search.</p>
+    </section>
 
-        <div class="product" data-name="Smart Watch">
-
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
-
-            <h3>Smart Watch</h3>
-
-            <p>Stylish Smart Watch</p>
-
-            <div class="price">₹2,499</div>
-
-            <button onclick="addToCart(1)">Add to Cart</button>
-
+    <section class="cart-section" id="cart" aria-labelledby="cart-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Almost yours</p>
+          <h2 id="cart-heading">Your shopping cart</h2>
         </div>
-
-        <div class="product" data-name="Shoes">
-
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
-
-            <h3>Sports Shoes</h3>
-
-            <p>Comfortable Running Shoes</p>
-
-            <div class="price">₹1,999</div>
-
-            <button onclick="addToCart(2)">Add to Cart</button>
-
+        <a class="text-link" href="#products">Continue shopping</a>
+      </div>
+      <div class="cart-content">
+        <div class="cart-items" id="cart-items" aria-live="polite">
+          <p class="empty-cart">Your cart is empty. Add something you love!</p>
         </div>
+        <aside class="cart-summary" aria-label="Order summary">
+          <h3>Order summary</h3>
+          <div class="summary-row"><span>Items</span><span id="summary-count">0</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="cart-total">₹0</span></div>
+          <button class="button checkout-button" type="button" id="checkout-button" disabled>Proceed to checkout</button>
+          <p class="checkout-note">Shipping and taxes calculated at checkout.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-        <div class="product" data-name="Camera">
+  <footer class="site-footer">
+    <a class="brand" href="#home">Buy<span>Sphere</span></a>
+    <p>Good finds for everyday life.</p>
+    <small>&copy; 2026 BuySphere. All rights reserved.</small>
+  </footer>
 
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400">
+  <script>
+    const products = {
+      headphones: { name: "Wireless Headphones", price: 1499, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=160" },
+      watch: { name: "Smart Watch", price: 2499, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=160" },
+      shoes: { name: "Sports Shoes", price: 1999, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=160" },
+      camera: { name: "Digital Camera", price: 15999, image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=160" },
+      laptop: { name: "Laptop", price: 45999, image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=160" },
+      phone: { name: "Smartphone", price: 18999, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=160" }
+    };
+    const cart = new Map();
+    const currency = new Intl.NumberFormat("en-IN");
+    const cartItems = document.getElementById("cart-items");
 
-            <h3>Digital Camera</h3>
+    function renderCart() {
+      cartItems.replaceChildren();
+      let itemCount = 0;
+      let total = 0;
 
-            <p>Capture Your Memories</p>
+      cart.forEach((quantity, id) => {
+        const product = products[id];
+        itemCount += quantity;
+        total += product.price * quantity;
 
-            <div class="price">₹15,999</div>
+        const row = document.createElement("article");
+        row.className = "cart-item";
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = "";
+        image.loading = "lazy";
 
-            <button onclick="addToCart(3)">Add to Cart</button>
+        const details = document.createElement("div");
+        details.className = "cart-item-details";
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+        const price = document.createElement("p");
+        price.textContent = `₹${currency.format(product.price)} each`;
+        details.append(name, price);
 
-        </div>
+        const quantityControl = document.createElement("div");
+        quantityControl.className = "quantity-control";
+        quantityControl.setAttribute("aria-label", `${product.name} quantity`);
 
-        <div class="product" data-name="Laptop">
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+        decrease.addEventListener("click", () => updateQuantity(id, -1));
 
-            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400">
+        const quantityText = document.createElement("span");
+        quantityText.textContent = quantity;
+        quantityText.setAttribute("aria-live", "polite");
 
-            <h3>Laptop</h3>
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.setAttribute("aria-label", `Increase ${product.name} quantity`);
+        increase.addEventListener("click", () => updateQuantity(id, 1));
+        quantityControl.append(decrease, quantityText, increase);
 
-            <p>High Performance Laptop</p>
+        const lineTotal = document.createElement("strong");
+        lineTotal.className = "line-total";
+        lineTotal.textContent = `₹${currency.format(product.price * quantity)}`;
 
-            <div class="price">₹45,999</div>
-
-            <button onclick="addToCart(4)">Add to Cart</button>
-
-        </div>
-
-        <div class="product" data-name="Mobile Phone">
-
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
-
-            <h3>Smartphone</h3>
-
-            <p>Latest Smartphone</p>
-
-            <div class="price">₹18,999</div>
-
-            <button onclick="addToCart(5)">Add to Cart</button>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CART SECTION -->
-<section class="cart-section" id="cart">
-
-    <h2>🛒 My Shopping Cart</h2>
-
-    <div id="cartItems">
-        <p>Your cart is empty!</p>
-    </div>
-
-    <div class="total">
-        Total: ₹<span id="total">0</span>
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-    <h3>BuySphere</h3>
-
-    <p>Your World of Shopping!</p>
-
-    <p>© 2026 BuySphere. All Rights Reserved.</p>
-
-</footer>
-
-<!-- JAVASCRIPT -->
-<script>
-
-const products = [
-
-    {
-        name: "Wireless Headphones",
-        price: 1499,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
-    },
-
-    {
-        name: "Smart Watch",
-        price: 2499,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
-    },
-
-    {
-        name: "Sports Shoes",
-        price: 1999,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
-    },
-
-    {
-        name: "Digital Camera",
-        price: 15999,
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
-    },
-
-    {
-        name: "Laptop",
-        price: 45999,
-        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
-    },
-
-    {
-        name: "Smartphone",
-        price: 18999,
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
-    }
-
-];
-
-let cart = [];
-
-// ADD TO CART
-function addToCart(index) {
-
-    let item = cart.find(p => p.index === index);
-
-    if(item) {
-        item.quantity++;
-    } else {
-        cart.push({
-            ...products[index],
-            index: index,
-            quantity: 1
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${product.name} from cart`);
+        remove.addEventListener("click", () => {
+          cart.delete(id);
+          renderCart();
         });
+
+        row.append(image, details, quantityControl, lineTotal, remove);
+        cartItems.append(row);
+      });
+
+      if (cart.size === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-cart";
+        emptyMessage.textContent = "Your cart is empty. Add something you love!";
+        cartItems.append(emptyMessage);
+      }
+
+      document.getElementById("cart-count").textContent = itemCount;
+      document.getElementById("summary-count").textContent = itemCount;
+      document.getElementById("cart-total").textContent = `₹${currency.format(total)}`;
+      document.getElementById("checkout-button").disabled = itemCount === 0;
     }
 
-    updateCart();
-
-}
-
-// UPDATE CART
-function updateCart() {
-
-    let cartItems = document.getElementById("cartItems");
-
-    let total = 0;
-    let count = 0;
-
-    cartItems.innerHTML = "";
-
-    if(cart.length === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+    function updateQuantity(id, change) {
+      const nextQuantity = (cart.get(id) || 0) + change;
+      if (nextQuantity <= 0) {
+        cart.delete(id);
+      } else {
+        cart.set(id, nextQuantity);
+      }
+      renderCart();
     }
 
-    cart.forEach((item, index) => {
-
-        total += item.price * item.quantity;
-
-        count += item.quantity;
-
-        cartItems.innerHTML += `
-
-        <div class="cart-item">
-
-            <img src="${item.image}" alt="${item.name}">
-
-            <span>${item.name}</span>
-
-            <span>₹${item.price}</span>
-
-            <button onclick="changeQuantity(${index}, -1)">−</button>
-
-            <span>${item.quantity}</span>
-
-            <button onclick="changeQuantity(${index}, 1)">+</button>
-
-            <button onclick="removeItem(${index})">Remove</button>
-
-        </div>
-
-        `;
-
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => updateQuantity(button.dataset.product, 1));
     });
 
-    document.getElementById("total").innerText = total;
-
-    document.getElementById("cartCount").innerText = count;
-
-}
-
-// CHANGE QUANTITY
-function changeQuantity(index, amount) {
-
-    cart[index].quantity += amount;
-
-    if(cart[index].quantity <= 0) {
-        cart.splice(index, 1);
+    function filterProducts() {
+      const searchTerm = document.getElementById("search-input").value.trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll(".product-card").forEach((card) => {
+        const matches = card.dataset.name.toLowerCase().includes(searchTerm);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      document.getElementById("no-results").hidden = visibleCount > 0;
     }
 
-    updateCart();
-
-}
-
-// REMOVE PRODUCT
-function removeItem(index) {
-
-    cart.splice(index, 1);
-
-    updateCart();
-
-}
-
-// SEARCH PRODUCTS
-function searchProducts() {
-
-    let search = document.getElementById("searchInput")
-        .value.toLowerCase();
-
-    let items = document.querySelectorAll(".product");
-
-    items.forEach(item => {
-
-        let name = item.dataset.name.toLowerCase();
-
-        item.style.display = name.includes(search)
-            ? "block" : "none";
-
-    });
-
-}
-
-// SHOW CART
-function showCart() {
-
-    document.getElementById("cart").scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
-
-</script>
-
+    document.getElementById("search-input").addEventListener("input", filterProducts);
+    document.getElementById("search-button").addEventListener("click", filterProducts);
+  </script>
 </body>
 </html>
